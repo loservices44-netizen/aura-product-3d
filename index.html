@@ -40,10 +40,10 @@ header.nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:c
 .stage-inner{position:sticky;top:0;height:100vh;overflow:hidden}
 .bigtype{position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;padding-bottom:4vh;font-family:var(--font-display);font-size:clamp(9rem,31vw,32rem);line-height:.8;letter-spacing:-.04em;color:var(--ink);opacity:.065;user-select:none;pointer-events:none;white-space:nowrap}
 #gl{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;pointer-events:none}
-.vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to top,color-mix(in srgb,var(--bg) 86%,transparent) 0%,transparent 30%),linear-gradient(to right,color-mix(in srgb,var(--bg) 62%,transparent) 0%,transparent 34%),radial-gradient(95% 85% at 50% 45%,transparent 52%,color-mix(in srgb,var(--bg) 62%,transparent) 100%)}
+.vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to top,color-mix(in srgb,var(--bg) 94%,transparent) 0%,transparent 34%),linear-gradient(to right,color-mix(in srgb,var(--bg) 62%,transparent) 0%,transparent 34%),radial-gradient(95% 85% at 50% 45%,transparent 52%,color-mix(in srgb,var(--bg) 62%,transparent) 100%)}
 .grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
 .nogl-msg{display:none;position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);z-index:6;width:min(420px,86vw);font-size:13px;line-height:1.6;color:var(--muted);text-align:center}
-.hero-copy{position:absolute;left:clamp(18px,4vw,48px);bottom:clamp(26px,6.5vh,68px);z-index:6;max-width:min(400px,84vw);transition:opacity .45s ease,transform .45s ease}
+.hero-copy{position:absolute;left:clamp(18px,4vw,48px);bottom:clamp(26px,6.5vh,68px);z-index:6;max-width:min(380px,84vw);transition:opacity .45s ease,transform .45s ease}
 .hero-copy.is-off{opacity:0;transform:translateY(14px);pointer-events:none}
 .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;display:flex;align-items:center;gap:10px}
 .eyebrow::before{content:"";width:24px;height:1px;background:var(--accent)}
@@ -631,8 +631,10 @@ function init3D() {
     model.rotation.y = rotSmooth;
     const bob = reduceMotion ? 0 : Math.sin(t * 0.6) * 0.025 * (1 - eMac);
     model.position.y = bob - 0.08 * Math.min(1, spring.x);
-    const shiftBase = camera.aspect >= 1.3 ? 0.68 : (camera.aspect >= 1.05 ? 0.45 : 0);
-    rig.position.x = shiftBase * (1 - eRot) * (1 - eMac);
+    const heroT = (1 - eRot) * (1 - eMac);
+    const shiftBase = camera.aspect >= 1.3 ? 0.45 : (camera.aspect >= 1.05 ? 0.30 : 0);
+    rig.position.x = shiftBase * heroT;
+    rig.scale.setScalar(camera.aspect >= 1.05 ? 1 - 0.10 * heroT : 1);
     model.updateMatrixWorld(true);
 
     /* Caméra : plan large, plongée macro, retour */
