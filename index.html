@@ -6,6 +6,7 @@
 <title>AURA One — Le silence, sculpté.</title>
 <meta name="description" content="AURA One : page produit 3D interactive. Casque sans fil, vue éclatée, points chauds, zoom macro et six univers chromatiques.">
 <meta name="theme-color" content="#0a0b0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx="14" fill='%230a0b0e'/%3E%3Ccircle cx='32' cy='32' r="16" fill='none' stroke='%23ff6a3d' stroke-width="5"/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -39,10 +40,10 @@ header.nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:c
 .stage-inner{position:sticky;top:0;height:100vh;overflow:hidden}
 .bigtype{position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;padding-bottom:4vh;font-family:var(--font-display);font-size:clamp(9rem,31vw,32rem);line-height:.8;letter-spacing:-.04em;color:var(--ink);opacity:.065;user-select:none;pointer-events:none;white-space:nowrap}
 #gl{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;pointer-events:none}
-.vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(95% 85% at 50% 45%,transparent 52%,color-mix(in srgb,var(--bg) 68%,transparent) 100%)}
+.vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to top,color-mix(in srgb,var(--bg) 86%,transparent) 0%,transparent 30%),linear-gradient(to right,color-mix(in srgb,var(--bg) 62%,transparent) 0%,transparent 34%),radial-gradient(95% 85% at 50% 45%,transparent 52%,color-mix(in srgb,var(--bg) 62%,transparent) 100%)}
 .grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
 .nogl-msg{display:none;position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);z-index:6;width:min(420px,86vw);font-size:13px;line-height:1.6;color:var(--muted);text-align:center}
-.hero-copy{position:absolute;left:clamp(18px,4vw,48px);bottom:clamp(26px,6.5vh,68px);z-index:6;max-width:min(430px,84vw);transition:opacity .45s ease,transform .45s ease}
+.hero-copy{position:absolute;left:clamp(18px,4vw,48px);bottom:clamp(26px,6.5vh,68px);z-index:6;max-width:min(400px,84vw);transition:opacity .45s ease,transform .45s ease}
 .hero-copy.is-off{opacity:0;transform:translateY(14px);pointer-events:none}
 .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;display:flex;align-items:center;gap:10px}
 .eyebrow::before{content:"";width:24px;height:1px;background:var(--accent)}
@@ -77,7 +78,7 @@ header.nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:c
 .hint i{width:1px;height:30px;background:linear-gradient(var(--accent),transparent);animation:hintline 2.2s ease-in-out infinite;display:block}
 @keyframes hintline{0%,100%{transform:scaleY(.35);opacity:.4;transform-origin:top}50%{transform:scaleY(1);opacity:1;transform-origin:top}}
 @media(prefers-reduced-motion:reduce){.hint i{animation:none}}
-.config{position:absolute;right:clamp(18px,4vw,48px);bottom:clamp(26px,6.5vh,68px);z-index:8;display:flex;flex-direction:column;align-items:flex-end;gap:9px}
+.config{position:absolute;right:clamp(18px,4vw,48px);top:74px;z-index:8;display:flex;flex-direction:column;align-items:flex-end;gap:9px}
 .cfg-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .swatches{display:flex;gap:6px;background:color-mix(in srgb,var(--panel) 72%,transparent);border:1px solid var(--line);padding:7px;border-radius:999px;backdrop-filter:blur(12px)}
 .swatch{width:38px;height:38px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;transition:transform .2s,border-color .2s}
@@ -88,20 +89,23 @@ header.nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:c
 .hotspots{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
 .hotspots.is-live{opacity:1;visibility:visible;transition:opacity .35s ease}
 .hotspot{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
-.hs-btn{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;background:transparent;border:0;padding:10px;cursor:pointer;pointer-events:auto;color:var(--ink);border-radius:999px}
-.hs-dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 26%,transparent),0 0 18px var(--accent);position:relative;flex:none}
+.hs-btn{position:absolute;left:0;top:0;width:44px;height:44px;padding:0;transform:translate(-50%,-50%);background:transparent;border:0;cursor:pointer;pointer-events:auto;color:var(--ink);border-radius:50%}
+.hs-dot{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 26%,transparent),0 0 18px var(--accent)}
 .hs-dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--accent);opacity:.5;animation:ping 2.4s ease-out infinite}
 @keyframes ping{0%{transform:scale(.6);opacity:.7}80%,100%{transform:scale(1.9);opacity:0}}
 @media(prefers-reduced-motion:reduce){.hs-dot::after{animation:none}}
-.hs-label{font-size:12px;font-weight:500;letter-spacing:.04em;background:color-mix(in srgb,var(--bg) 74%,transparent);border:1px solid var(--line);padding:5px 10px;border-radius:999px;backdrop-filter:blur(8px);white-space:nowrap}
 .hs-btn[aria-expanded="true"] .hs-dot{background:var(--ink)}
-.hs-card{position:absolute;left:22px;top:-10px;width:236px;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:14px;padding:14px 16px;backdrop-filter:blur(14px);pointer-events:auto;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.hs-label{position:absolute;left:32px;top:50%;transform:translateY(-50%) translateX(-4px);opacity:0;pointer-events:none;font-size:12px;font-weight:500;letter-spacing:.04em;background:color-mix(in srgb,var(--bg) 78%,transparent);border:1px solid var(--line);padding:5px 10px;border-radius:999px;backdrop-filter:blur(8px);white-space:nowrap;transition:opacity .2s ease,transform .2s ease}
+.hs-btn:hover .hs-label,.hs-btn:focus-visible .hs-label{opacity:1;transform:translateY(-50%)}
+.hs-btn[aria-expanded="true"] .hs-label{opacity:0}
+.hotspot.flip .hs-label{left:auto;right:32px}
+.hs-card{position:absolute;left:28px;top:-14px;width:236px;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:14px;padding:14px 16px;backdrop-filter:blur(14px);pointer-events:auto;box-shadow:0 18px 44px rgba(0,0,0,.28)}
 .hs-card[hidden]{display:none}
 .hs-card h3{margin:0 0 6px;font-size:13.5px;font-weight:600;letter-spacing:.01em}
 .hs-card p{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .hs-card .hs-k{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
-.hotspot.flip .hs-card{left:auto;right:22px}
-@media(max-width:720px){.hs-label{display:none}.hs-btn{padding:14px}.hs-card{width:196px}}
+.hotspot.flip .hs-card{left:auto;right:28px}
+@media(max-width:720px){.hs-label{display:none}.hs-card{width:196px}}
 .details{position:relative;z-index:10;background:var(--panel);border-top:1px solid var(--line);padding:clamp(70px,11vw,140px) 0 clamp(40px,6vw,80px);transition:background-color .6s ease}
 .wrap{width:min(1120px,92vw);margin:0 auto}
 .display{font-family:var(--font-display);font-weight:400;font-size:clamp(2.6rem,6vw,5.2rem);line-height:1;letter-spacing:-.015em;margin:0 0 24px}
@@ -410,10 +414,10 @@ function init3D() {
   }
 
   const band = new THREE.Mesh(new THREE.TubeGeometry(arcCurve(0.98, 74, 0.94), 160, 0.06, 20, false), M.metal);
-  band.scale.z = 2.0; model.add(band); addPart('band', band, 0.46);
+  band.scale.z = 2.0; model.add(band); addPart('band', band, 0.34);
 
   const cushion = new THREE.Mesh(new THREE.TubeGeometry(arcCurve(0.875, 63, 0.94), 140, 0.075, 20, false), M.pad);
-  cushion.scale.z = 1.85; cushion.position.y = 0.012; model.add(cushion); addPart('cushion', cushion, 0.86);
+  cushion.scale.z = 1.85; cushion.position.y = 0.012; model.add(cushion); addPart('cushion', cushion, 0.60, new THREE.Vector3(0, 0.55, 0.85));
 
   for (const s of [1, -1]) {
     const yoke = new THREE.Group(); yoke.position.set(s * 0.945, 0, 0);
@@ -422,7 +426,7 @@ function init3D() {
     const knuckle = new THREE.Mesh(new THREE.SphereGeometry(0.085, 32, 20), M.shell);
     knuckle.position.y = 0.17; yoke.add(knuckle);
     model.add(yoke);
-    addPart(s === 1 ? 'yokeR' : 'yokeL', yoke, 0.32, new THREE.Vector3(s * 0.28, 1, 0));
+    addPart(s === 1 ? 'yokeR' : 'yokeL', yoke, 0.24, new THREE.Vector3(s * 0.28, 1, 0));
   }
 
   const shellGeo = new THREE.LatheGeometry([[0, 0.178], [0.1, 0.178], [0.23, 0.168], [0.37, 0.146], [0.49, 0.11], [0.575, 0.06], [0.612, 0.012], [0.62, -0.014]].map(p => new THREE.Vector2(p[0], p[1])), 96);
@@ -625,7 +629,10 @@ function init3D() {
     const rotTarget = rot + sway;
     rotSmooth = first ? rotTarget : mix(rotSmooth, rotTarget, 1 - Math.exp(-dt * 10));
     model.rotation.y = rotSmooth;
-    model.position.y = reduceMotion ? 0 : Math.sin(t * 0.6) * 0.025 * (1 - eMac);
+    const bob = reduceMotion ? 0 : Math.sin(t * 0.6) * 0.025 * (1 - eMac);
+    model.position.y = bob - 0.08 * Math.min(1, spring.x);
+    const shiftBase = camera.aspect >= 1.3 ? 0.68 : (camera.aspect >= 1.05 ? 0.45 : 0);
+    rig.position.x = shiftBase * (1 - eRot) * (1 - eMac);
     model.updateMatrixWorld(true);
 
     /* Caméra : plan large, plongée macro, retour */
