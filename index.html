@@ -19,7 +19,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .6s ease,color .6s ease}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;transition:background-color .6s ease,color .6s ease}
 a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
@@ -683,12 +683,14 @@ function init3D() {
 
     /* Chapitres, accroche et rail */
     heroCopy.classList.toggle('is-off', p >= T.rotStart - 0.01);
+    heroCopy.inert = p >= T.rotStart - 0.01;
     hintEl.classList.toggle('is-off', p > 0.035);
     chapters.forEach(el => {
       const r = el.dataset.range.split(' ').map(Number);
       const on = p >= r[0] && p < r[1];
       el.classList.toggle('is-on', on);
       el.setAttribute('aria-hidden', on ? 'false' : 'true');
+      if ('inert' in el) el.inert = !on;
     });
     railBtns.forEach(b => {
       const r = b.dataset.range.split(' ').map(Number);
