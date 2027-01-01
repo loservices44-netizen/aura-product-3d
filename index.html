@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURA One — Le silence, sculpté.</title>
+<meta name="description" content="AURA One : page produit 3D interactive. Casque sans fil, vue éclatée, points chauds, zoom macro et six univers chromatiques.">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0b0e; --panel:#111318; --ink:#f3f4f6; --muted:#9aa3ad;
+  --line:rgba(243,244,246,.14); --accent:#ff6a3d;
+  --font-ui:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-display:'Instrument Serif',Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .6s ease,color .6s ease}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;left:12px;top:-70px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;transition:top .2s;text-decoration:none;font-size:13px}
+.skip:focus{top:12px}
+header.nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(18px,4vw,48px)}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-display);font-size:26px;letter-spacing:.09em;line-height:1}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;box-shadow:0 0 12px var(--accent)}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{font-size:13px;text-decoration:none;color:var(--muted);letter-spacing:.03em;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.nav-cta{color:var(--ink);border:1px solid var(--line);padding:9px 17px;border-radius:999px;transition:border-color .2s}
+.nav-links a.nav-cta:hover{border-color:var(--ink)}
+@media(max-width:820px){.nav-links a{display:none}.nav-links a.nav-cta{display:inline-block}}
+.stage{position:relative;height:720vh;background:radial-gradient(120% 90% at 50% 42%,color-mix(in srgb,var(--panel) 72%,var(--bg)) 0%,var(--bg) 64%)}
+.stage-inner{position:sticky;top:0;height:100vh;overflow:hidden}
+.bigtype{position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;padding-bottom:4vh;font-family:var(--font-display);font-size:clamp(9rem,31vw,32rem);line-height:.8;letter-spacing:-.04em;color:var(--ink);opacity:.065;user-select:none;pointer-events:none;white-space:nowrap}
+#gl{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;pointer-events:none}
+.vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(95% 85% at 50% 45%,transparent 52%,color-mix(in srgb,var(--bg) 68%,transparent) 100%)}
+.grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
+.nogl-msg{display:none;position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);z-index:6;width:min(420px,86vw);font-size:13px;line-height:1.6;color:var(--muted);text-align:center}
+.hero-copy{position:absolute;left:clamp(18px,4vw,48px);bottom:clamp(26px,6.5vh,68px);z-index:6;max-width:min(430px,84vw);transition:opacity .45s ease,transform .45s ease}
+.hero-copy.is-off{opacity:0;transform:translateY(14px);pointer-events:none}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:24px;height:1px;background:var(--accent)}
+.hero-tag{font-family:var(--font-display);font-weight:400;font-size:clamp(2.3rem,4.4vw,3.6rem);line-height:1;letter-spacing:-.01em;margin:0 0 14px}
+.hero-tag em{color:var(--accent);font-style:italic}
+.hero-copy .lead{font-size:14.5px;line-height:1.62;color:var(--muted);margin:0 0 22px;font-weight:300}
+.price-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.price{font-family:var(--font-display);font-size:30px;line-height:1;white-space:nowrap}
+.price small{font-family:var(--font-ui);font-size:10.5px;color:var(--muted);letter-spacing:.08em;margin-left:7px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 21px;min-height:44px;font-size:13.5px;font-weight:500;letter-spacing:.01em;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s ease,background .2s,border-color .2s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--ink);color:var(--bg)}
+.btn-primary:hover{opacity:.86}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--ink)}
+.chapter{position:absolute;left:clamp(18px,4vw,48px);bottom:clamp(26px,6.5vh,68px);z-index:6;max-width:min(430px,84vw);opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .4s ease;pointer-events:none}
+.chapter.is-on{opacity:1;transform:none;pointer-events:auto}
+.chapter .num{font-size:11px;letter-spacing:.22em;color:var(--accent);display:block;margin-bottom:10px}
+.chapter h2{font-family:var(--font-display);font-weight:400;font-size:clamp(2.1rem,3.8vw,3.1rem);line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
+.chapter p{font-size:14.5px;line-height:1.6;color:var(--muted);margin:0;font-weight:300;max-width:40ch}
+.chapter .btn{margin-top:18px}
+.rail{position:absolute;right:clamp(14px,2.2vw,28px);top:50%;transform:translateY(-50%);z-index:7;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.rail button{display:flex;align-items:center;gap:10px;background:none;border:0;padding:6px 2px;cursor:pointer;color:var(--muted);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;min-height:28px}
+.rail button i{width:16px;height:1px;background:var(--line);display:block;transition:width .3s,background .3s}
+.rail button span{opacity:0;transform:translateX(6px);transition:.25s}
+.rail button:hover span,.rail button:focus-visible span,.rail button.is-on span{opacity:1;transform:none}
+.rail button.is-on{color:var(--ink)}
+.rail button.is-on i{width:32px;background:var(--accent)}
+@media(max-width:900px){.rail{display:none}}
+.hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);transition:opacity .4s;pointer-events:none;white-space:nowrap}
+.hint.is-off{opacity:0}
+.hint i{width:1px;height:30px;background:linear-gradient(var(--accent),transparent);animation:hintline 2.2s ease-in-out infinite;display:block}
+@keyframes hintline{0%,100%{transform:scaleY(.35);opacity:.4;transform-origin:top}50%{transform:scaleY(1);opacity:1;transform-origin:top}}
+@media(prefers-reduced-motion:reduce){.hint i{animation:none}}
+.config{position:absolute;right:clamp(18px,4vw,48px);bottom:clamp(26px,6.5vh,68px);z-index:8;display:flex;flex-direction:column;align-items:flex-end;gap:9px}
+.cfg-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.swatches{display:flex;gap:6px;background:color-mix(in srgb,var(--panel) 72%,transparent);border:1px solid var(--line);padding:7px;border-radius:999px;backdrop-filter:blur(12px)}
+.swatch{width:38px;height:38px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;transition:transform .2s,border-color .2s}
+.swatch:hover{transform:scale(1.08)}
+.swatch[aria-pressed="true"]{border-color:var(--ink)}
+.swatch-name{font-size:12px;color:var(--muted);letter-spacing:.04em;min-height:16px}
+@media(max-width:720px){.config{right:12px;bottom:auto;top:70px;gap:6px}.cfg-label{display:none}.swatch{width:32px;height:32px}}
+.hotspots{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.hotspots.is-live{opacity:1;visibility:visible;transition:opacity .35s ease}
+.hotspot{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+.hs-btn{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;background:transparent;border:0;padding:10px;cursor:pointer;pointer-events:auto;color:var(--ink);border-radius:999px}
+.hs-dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 26%,transparent),0 0 18px var(--accent);position:relative;flex:none}
+.hs-dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--accent);opacity:.5;animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:.7}80%,100%{transform:scale(1.9);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hs-dot::after{animation:none}}
+.hs-label{font-size:12px;font-weight:500;letter-spacing:.04em;background:color-mix(in srgb,var(--bg) 74%,transparent);border:1px solid var(--line);padding:5px 10px;border-radius:999px;backdrop-filter:blur(8px);white-space:nowrap}
+.hs-btn[aria-expanded="true"] .hs-dot{background:var(--ink)}
+.hs-card{position:absolute;left:22px;top:-10px;width:236px;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:14px;padding:14px 16px;backdrop-filter:blur(14px);pointer-events:auto;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.hs-card[hidden]{display:none}
+.hs-card h3{margin:0 0 6px;font-size:13.5px;font-weight:600;letter-spacing:.01em}
+.hs-card p{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.hs-card .hs-k{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.hotspot.flip .hs-card{left:auto;right:22px}
+@media(max-width:720px){.hs-label{display:none}.hs-btn{padding:14px}.hs-card{width:196px}}
+.details{position:relative;z-index:10;background:var(--panel);border-top:1px solid var(--line);padding:clamp(70px,11vw,140px) 0 clamp(40px,6vw,80px);transition:background-color .6s ease}
+.wrap{width:min(1120px,92vw);margin:0 auto}
+.display{font-family:var(--font-display);font-weight:400;font-size:clamp(2.6rem,6vw,5.2rem);line-height:1;letter-spacing:-.015em;margin:0 0 24px}
+.display em{color:var(--accent);font-style:italic}
+.details .lead{font-size:clamp(15px,1.3vw,18px);line-height:1.65;color:var(--muted);max-width:62ch;font-weight:300;margin:0 0 56px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:70px}
+.card{border:1px solid var(--line);border-radius:20px;padding:26px 24px 28px;background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.card .k{font-family:var(--font-display);font-size:40px;line-height:1;color:var(--accent);display:block;margin-bottom:18px}
+.card h3{font-size:16px;font-weight:600;margin:0 0 8px}
+.card p{font-size:13.5px;line-height:1.6;color:var(--muted);margin:0;font-weight:300}
+@media(max-width:820px){.cards{grid-template-columns:1fr}}
+.specs{margin-bottom:80px}
+.specs h2{font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,3.4vw,3rem);margin:0 0 22px}
+.spec-list{display:grid;grid-template-columns:minmax(160px,300px) 1fr;gap:0 40px;margin:0}
+.spec-list dt,.spec-list dd{margin:0;padding:16px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
+.spec-list dt{color:var(--muted)}
+.spec-list dd{font-weight:500}
+@media(max-width:620px){.spec-list{grid-template-columns:1fr}.spec-list dt{border-top:1px solid var(--line);padding-bottom:2px}.spec-list dd{border-top:0;padding-top:0;padding-bottom:16px}}
+.cta-band{border-top:1px solid var(--line);padding-top:56px;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.cta-band h2{font-family:var(--font-display);font-weight:400;font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1.02;margin:0 0 10px;letter-spacing:-.01em}
+.cta-band p{color:var(--muted);margin:0;font-size:14px}
+.cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+footer{padding:26px 0 40px;color:var(--muted);font-size:12px;line-height:1.6}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.stage.no-webgl{height:100vh}
+.stage.no-webgl #gl,.stage.no-webgl .rail,.stage.no-webgl .hint,.stage.no-webgl .chapters,.stage.no-webgl .hotspots{display:none}
+.stage.no-webgl .nogl-msg{display:block}
+</style>
+</head>
+<body>
+<a class="skip" href="#details">Aller au contenu</a>
+<header class="nav">
+  <a class="brand" href="#stage" aria-label="AURA, retour en haut"><i></i><span data-bind="brand">AURA</span></a>
+  <nav class="nav-links" aria-label="Navigation principale">
+    <a href="#details">Le produit</a>
+    <a href="#specs">Caractéristiques</a>
+    <a class="nav-cta" href="#univers">Changer d’univers</a>
+  </nav>
+</header>
+<main id="main">
+<section id="stage" class="stage" aria-label="AURA One en 3D interactive">
+  <div class="stage-inner" id="stageInner">
+    <div class="bigtype" aria-hidden="true"><span data-bind="brand">AURA</span></div>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <h1 class="sr-only" data-bind="h1">AURA One — casque sans fil à réduction de bruit adaptative</h1>
+    <p class="nogl-msg">L’expérience 3D nécessite WebGL, absent de ce navigateur. Le reste de la page demeure accessible.</p>
+    <div class="hero-copy" id="heroCopy">
+      <p class="eyebrow">Casque sans fil · Édition 2027</p>
+      <p class="hero-tag" aria-hidden="true">Le silence, <em>sculpté.</em></p>
+      <p class="lead">Une coque en aluminium usiné, un transducteur en béryllium, un anneau de lumière. Explorez chaque pièce comme si elle était posée devant vous.</p>
+      <div class="price-row">
+        <span class="price"><span data-bind="price">499 €</span><small>TTC</small></span>
+        <a class="btn btn-primary" href="#details">Découvrir les détails</a>
+        <button class="btn btn-ghost" type="button" data-action="palette-next">Changer d’univers</button>
+      </div>
+    </div>
+    <div class="chapters" id="chapters">
+      <article class="chapter" data-range="0.085 0.30" aria-hidden="true">
+        <span class="num">01 / ROTATION</span>
+        <h2>Le défilement fait tourner l’objet.</h2>
+        <p>Un demi-tour complet, image par image : avancez ou reculez dans la page pour scruter chaque profil du casque.</p>
+      </article>
+      <article class="chapter" data-range="0.30 0.50" aria-hidden="true">
+        <span class="num">02 / VUE ÉCLATÉE</span>
+        <h2>Chaque pièce se détache.</h2>
+        <p>Coque anodisée, anneau de lumière, oreillette, grille et transducteur s’écartent le long de leur axe.</p>
+      </article>
+      <article class="chapter" data-range="0.50 0.66" aria-hidden="true">
+        <span class="num">03 / POINTS CHAUDS</span>
+        <h2>Touchez un point.</h2>
+        <p>Six repères accompagnent les composants dans l’espace et révèlent leur rôle au clic ou au toucher.</p>
+      </article>
+      <article class="chapter" data-range="0.66 0.76" aria-hidden="true">
+        <span class="num">04 / ZOOM MACRO</span>
+        <h2>À quelques millimètres de la matière.</h2>
+        <p>La caméra plonge sur la coque en aluminium et l’anneau lumineux qui la souligne.</p>
+      </article>
+      <article class="chapter" data-range="0.76 0.88" aria-hidden="true">
+        <span class="num">05 / ONDE SONORE</span>
+        <h2>Le signal, dessiné derrière l’objet.</h2>
+        <p>Un shader d’onde traverse l’écran pendant que le casque se replace face à vous.</p>
+      </article>
+      <article class="chapter" data-range="0.88 1.02" aria-hidden="true">
+        <span class="num">06 / RESSORT</span>
+        <h2>Et tout se réassemble.</h2>
+        <p>Un rappel à ressort, légèrement amorti, recompose le casque dans son alignement d’origine.</p>
+        <button class="btn btn-ghost" type="button" data-action="replay">Revoir la vue éclatée</button>
+      </article>
+    </div>
+    <nav class="rail" aria-label="Étapes de l’expérience">
+      <button type="button" data-at="0" data-range="0 0.085" class="is-on"><span>Matière</span><i></i></button>
+      <button type="button" data-at="0.20" data-range="0.085 0.30"><span>Rotation</span><i></i></button>
+      <button type="button" data-at="0.40" data-range="0.30 0.50"><span>Éclaté</span><i></i></button>
+      <button type="button" data-at="0.57" data-range="0.50 0.66"><span>Points chauds</span><i></i></button>
+      <button type="button" data-at="0.70" data-range="0.66 0.76"><span>Macro</span><i></i></button>
+      <button type="button" data-at="0.82" data-range="0.76 0.88"><span>Onde</span><i></i></button>
+      <button type="button" data-at="0.94" data-range="0.88 1.02"><span>Ressort</span><i></i></button>
+    </nav>
+    <div class="hint" aria-hidden="true"><span>Défilez pour explorer</span><i></i></div>
+    <div class="config" id="config" role="group" aria-label="Univers chromatique"></div>
+    <div class="hotspots" id="hotspots" aria-label="Points chauds du casque"></div>
+  </div>
+</section>
+<section id="details" class="details">
+  <div class="wrap">
+    <p class="eyebrow">Le produit</p>
+    <h2 class="display">Taillé pour le silence.<br><em>Pensé pour durer.</em></h2>
+    <p class="lead">AURA One réunit une coque monobloc en aluminium aérospatial, des oreillettes à mémoire de forme et un transducteur en béryllium. Le résultat : un objet dense, réparable, dont chaque surface a été pensée pour la lumière.</p>
+    <div class="cards">
+      <article class="card"><span class="k">40</span><h3>Millimètres de béryllium</h3><p>Une membrane rigide et légère, pour un grave tenu et un aigu sans dureté, de 4 Hz à 40 kHz.</p></article>
+      <article class="card"><span class="k">−42</span><h3>Décibels de silence</h3><p>Réduction adaptative à huit micros, recalibrée en continu selon l’environnement et la pression de l’oreillette.</p></article>
+      <article class="card"><span class="k">60</span><h3>Heures d’autonomie</h3><p>Dix minutes de charge suffisent pour six heures d’écoute. Multipoint, LDAC et mode filaire USB-C.</p></article>
+    </div>
+    <div class="specs" id="specs">
+      <h2>Fiche technique</h2>
+      <dl class="spec-list" id="specList"></dl>
+    </div>
+    <div class="cta-band" id="univers">
+      <div>
+        <h2>Six univers.<br>Un seul geste.</h2>
+        <p>La palette change la coque, les lumière et toute la page, sans rechargement.</p>
+      </div>
+      <div class="cta-actions">
+        <button class="btn btn-primary" type="button" data-action="palette-next">Univers suivant</button>
+        <button class="btn btn-ghost" type="button" data-action="top">Revoir le casque en 3D</button>
+      </div>
+    </div>
+    <footer>
+      <div class="wrap">
+        <span>© 2027 AURA — Concept de démonstration. Caractéristiques et prix fictifs.</span>
+        <span>Page 3D : Three.js · matériaux PBR · shader d’onde.</span>
+      </div>
+    </footer>
+  </div>
+</section>
+</main>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+/* ============================================================
+   AURA One — page produit 3D interactive
+   Tout le contenu éditorial, les prix, les palettes et les
+   caractéristiques sont regroupés dans CONFIG ci-dessous.
+   ============================================================ */
+const CONFIG = {
+  brand: 'AURA',
+  product: 'AURA One',
+  h1: 'AURA One — casque sans fil à réduction de bruit adaptative',
+  tagline: 'Le silence, sculpté.',
+  price: '499 €',
+  palettes: [
+    { name:'Graphite', bg:'#0a0b0e', panel:'#111318', ink:'#f3f4f6', muted:'#9aa3ad', line:'rgba(243,244,246,.14)', accent:'#ff6a3d', shell:'#414855', metal:'#aab4c3', pad:'#14161a', rim2:'#7ca8ff' },
+    { name:'Sable',    bg:'#ece4d6', panel:'#e2d8c6', ink:'#1d1a15', muted:'#6b6152', line:'rgba(29,26,21,.16)',  accent:'#b9541f', shell:'#cdbb9e', metal:'#e9dcc3', pad:'#7d684f', rim2:'#8fb4ff' },
+    { name:'Olive',    bg:'#0e1410', panel:'#141c15', ink:'#edf2e4', muted:'#9aa88d', line:'rgba(237,242,228,.14)', accent:'#b8d86a', shell:'#46543a', metal:'#9fae8c', pad:'#1b2218', rim2:'#7fe3c0' },
+    { name:'Encre',    bg:'#060a15', panel:'#0c1222', ink:'#e9efff', muted:'#8a9ab8', line:'rgba(233,239,255,.14)', accent:'#5b8cff', shell:'#1f2c4d', metal:'#9db2d8', pad:'#0e1424', rim2:'#c9a7ff' },
+    { name:'Cuivre',   bg:'#100b08', panel:'#1a120d', ink:'#f6ede3', muted:'#b09a86', line:'rgba(246,237,227,.14)', accent:'#e0894a', shell:'#6e4a34', metal:'#d9b08c', pad:'#241812', rim2:'#ffb37a' },
+    { name:'Glace',    bg:'#e9eff2', panel:'#dde6ea', ink:'#0e1b22', muted:'#52666f', line:'rgba(14,27,34,.15)',  accent:'#0f7ea6', shell:'#b7c9d2', metal:'#eef5f8', pad:'#41545e', rim2:'#7fd4ff' }
+  ],
+  hotspots: [
+    { id:'arceau',   name:'Arceau',       part:'band',    offset:[-0.50,0.74,0.10],  kicker:'STRUCTURE', title:'Arceau en aluminium plié', body:'Une bande d’aluminium pliée sur âme carbone, 48 g, réglage cranté sur 24 mm.' },
+    { id:'coussinet',name:'Coussinet',    part:'cushion', offset:[0.36,0.79,0.08],   kicker:'CONFORT',   title:'Coussinet à mémoire de forme', body:'Similicuir sans solvant et mousse à mémoire de forme, répartis sur toute la voûte.' },
+    { id:'coque',    name:'Coque',        part:'shellR',  offset:[0.351,0.135,0.192],kicker:'MATIÈRE',   title:'Coque en aluminium anodisé', body:'Usinée dans la masse puis anodisée, finition brossée verticale, indice IPX4.' },
+    { id:'driver',   name:'Transducteur', part:'driverR', offset:[0.20,-0.02,0.16], kicker:'SON',       title:'Transducteur 40 mm béryllium', body:'Membrane béryllium, aimant néodyme, réponse 4 Hz – 40 kHz, distorsion < 0,1 %.' },
+    { id:'oreillette',name:'Oreillette',  part:'padR',    offset:[0.213,0.419,0.06],kicker:'ISOLATION', title:'Oreillette en mousse haute densité', body:'Torus à mémoire de forme, pression répartie, coussin démontable sans outil.' },
+    { id:'anneau',   name:'Anneau',       part:'accentR', offset:[0.41,0.422,0.03], kicker:'INTERFACE', title:'Anneau de lumière', body:'Témoin de niveau et d’état, gravé au laser, éclairé par douze diodes.' }
+  ],
+  specs: [
+    ['Transducteur','40 mm, membrane béryllium'],
+    ['Réponse en fréquence','4 Hz – 40 kHz'],
+    ['Réduction de bruit','Adaptative, jusqu’à −42 dB'],
+    ['Autonomie','60 h sans ANC · 38 h avec ANC'],
+    ['Charge rapide','10 minutes = 6 heures'],
+    ['Connectivité','Bluetooth 5.4, LDAC, AAC, multipoint 2 appareils'],
+    ['Micros','8 micros, 4 faisceaux'],
+    ['Matériaux','Aluminium anodisé, carbone, similicuir, mousse à mémoire de forme'],
+    ['Poids','289 g'],
+    ['Garantie','3 ans · pièces détachées 10 ans']
+  ]
+};
+const root = document.documentElement;
+const stage = document.getElementById('stage');
+const canvas = document.getElementById('gl');
+const heroCopy = document.getElementById('heroCopy');
+const hintEl = document.querySelector('.hint');
+const hotLayer = document.getElementById('hotspots');
+const chapters = [...document.querySelectorAll('.chapter')];
+const railBtns = [...document.querySelectorAll('.rail button')];
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const mix = (a, b, t) => a + (b - a) * t;
+const seg = (v, a, b) => clamp((v - a) / (b - a), 0, 1);
+const easeInOut = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+/* Textes et tarif injectés depuis CONFIG */
+document.title = CONFIG.product + ' — ' + CONFIG.tagline;
+document.querySelectorAll('[data-bind="brand"]').forEach(n => n.textContent = CONFIG.brand);
+document.querySelectorAll('[data-bind="price"]').forEach(n => n.textContent = CONFIG.price);
+document.querySelectorAll('[data-bind="h1"]').forEach(n => n.textContent = CONFIG.h1);
+const specList = document.getElementById('specList');
+CONFIG.specs.forEach(([k, v]) => {
+  const dt = document.createElement('dt'); dt.textContent = k;
+  const dd = document.createElement('dd'); dd.textContent = v;
+  specList.append(dt, dd);
+});
+
+/* ---------- Sélecteur d'univers chromatique ---------- */
+let three = null;
+let paletteIndex = 0;
+const cfg = document.getElementById('config');
+const cfgLabel = document.createElement('span'); cfgLabel.className = 'cfg-label'; cfgLabel.textContent = 'Univers chromatique';
+const swatches = document.createElement('div'); swatches.className = 'swatches'; swatches.setAttribute('role', 'group'); swatches.setAttribute('aria-label', 'Choisir un univers chromatique');
+const swName = document.createElement('span'); swName.className = 'swatch-name'; swName.setAttribute('aria-live', 'polite');
+CONFIG.palettes.forEach((p, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'swatch';
+  b.style.background = `conic-gradient(from 210deg, ${p.accent} 0 24%, ${p.shell} 24% 64%, ${p.pad} 64% 100%)`;
+  b.setAttribute('aria-label', 'Univers ' + p.name); b.title = p.name;
+  b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+  b.addEventListener('click', () => applyPalette(i));
+  swatches.appendChild(b);
+});
+cfg.append(cfgLabel, swatches, swName);
+
+function applyPalette(i, immediate = false) {
+  paletteIndex = (i + CONFIG.palettes.length) % CONFIG.palettes.length;
+  const p = CONFIG.palettes[paletteIndex];
+  const vars = { '--bg': p.bg, '--panel': p.panel, '--ink': p.ink, '--muted': p.muted, '--line': p.line, '--accent': p.accent };
+  for (const k in vars) root.style.setProperty(k, vars[k]);
+  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', p.bg);
+  swatches.querySelectorAll('.swatch').forEach((b, j) => b.setAttribute('aria-pressed', j === paletteIndex ? 'true' : 'false'));
+  swName.textContent = p.name;
+  if (three) three.setPalette(p, immediate);
+}
+/* ---------- Scène 3D ---------- */
+function init3D() {
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  } catch (err) { return null; }
+  if (!renderer) return null;
+  renderer.setClearColor(0x000000, 0);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.02;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(28, 1, 0.05, 80);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.035).texture;
+
+  const key = new THREE.DirectionalLight(0xfff6ee, 1.7); key.position.set(4, 5, 6); scene.add(key);
+  const rimA = new THREE.DirectionalLight(0xff6a3d, 6); rimA.position.set(4.5, 0.6, -4.2); scene.add(rimA);
+  const rimB = new THREE.DirectionalLight(0x7ca8ff, 3.4); rimB.position.set(-5, 2.4, -3); scene.add(rimB);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.55); fill.position.set(-2, -3, 4); scene.add(fill);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.12));
+
+  const p0 = CONFIG.palettes[0];
+  const C = h => new THREE.Color(h);
+  const M = {
+    shell: new THREE.MeshPhysicalMaterial({ color: C(p0.shell), metalness: 0.95, roughness: 0.27, clearcoat: 0.75, clearcoatRoughness: 0.16, envMapIntensity: 1.25, side: THREE.DoubleSide }),
+    metal: new THREE.MeshPhysicalMaterial({ color: C(p0.metal), metalness: 1, roughness: 0.18, envMapIntensity: 1.5 }),
+    pad: new THREE.MeshPhysicalMaterial({ color: C(p0.pad), metalness: 0, roughness: 0.86, sheen: 1, sheenRoughness: 0.55, sheenColor: C(p0.pad).offsetHSL(0, 0, 0.18), envMapIntensity: 0.7 }),
+    accent: new THREE.MeshPhysicalMaterial({ color: C(p0.accent), metalness: 0.8, roughness: 0.24, emissive: C(p0.accent), emissiveIntensity: 0.35, envMapIntensity: 1.2 }),
+    driver: new THREE.MeshPhysicalMaterial({ color: C(0x0b0d12), metalness: 0.55, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.06, iridescence: 1, iridescenceIOR: 1.55, iridescenceThicknessRange: [140, 480], envMapIntensity: 1.3 }),
+    dark: new THREE.MeshStandardMaterial({ color: C(0x0c0d10), metalness: 0.5, roughness: 0.5, envMapIntensity: 0.8 }),
+    grille: new THREE.MeshStandardMaterial({ color: C(p0.metal), metalness: 0.9, roughness: 0.34, envMapIntensity: 1.2, alphaMap: makeGrilleAlpha(), alphaTest: 0.5, side: THREE.DoubleSide })
+  };
+
+  function makeGrilleAlpha() {
+    const s = 512, cv = document.createElement('canvas'); cv.width = cv.height = s;
+    const x = cv.getContext('2d');
+    x.fillStyle = '#000'; x.fillRect(0, 0, s, s);
+    x.fillStyle = '#fff';
+    const step = 17, r = 4.2;
+    for (let row = 0; row < 40; row++) {
+      for (let col = 0; col < 32; col++) {
+        const cx = col * step + (row % 2 ? step / 2 : 0);
+        const cy = row * step * 0.866;
+        if (Math.hypot(cx - s / 2, cy - s / 2) < s / 2 - 10) { x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill(); }
+      }
+    }
+    const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4; return tex;
+  }
+  /* ---------- Construction procédurale du casque ---------- */
+  const rig = new THREE.Group(); scene.add(rig);
+  const model = new THREE.Group(); rig.add(model);
+  const parts = {};
+  const exploded = [];
+  const UP = new THREE.Vector3(0, 1, 0);
+
+  function addPart(name, obj, dist, dir = UP) {
+    obj.userData.exp = { base: obj.position.clone(), dir: dir.clone().normalize(), dist: dist || 0 };
+    parts[name] = obj; exploded.push(obj); return obj;
+  }
+  function arcCurve(radius, arcDeg, yScale) {
+    const pts = [], A = THREE.MathUtils.degToRad(arcDeg), N = 44;
+    for (let i = 0; i <= N; i++) {
+      const a = -A + 2 * A * i / N;
+      pts.push(new THREE.Vector3(radius * Math.sin(a), radius * Math.cos(a) * yScale, 0));
+    }
+    return new THREE.CatmullRomCurve3(pts);
+  }
+
+  const band = new THREE.Mesh(new THREE.TubeGeometry(arcCurve(0.98, 74, 0.94), 160, 0.06, 20, false), M.metal);
+  band.scale.z = 2.0; model.add(band); addPart('band', band, 0.46);
+
+  const cushion = new THREE.Mesh(new THREE.TubeGeometry(arcCurve(0.875, 63, 0.94), 140, 0.075, 20, false), M.pad);
+  cushion.scale.z = 1.85; cushion.position.y = 0.012; model.add(cushion); addPart('cushion', cushion, 0.86);
+
+  for (const s of [1, -1]) {
+    const yoke = new THREE.Group(); yoke.position.set(s * 0.945, 0, 0);
+    const slider = new THREE.Mesh(new THREE.CapsuleGeometry(0.034, 0.30, 8, 20), M.metal);
+    slider.position.y = 0.11; yoke.add(slider);
+    const knuckle = new THREE.Mesh(new THREE.SphereGeometry(0.085, 32, 20), M.shell);
+    knuckle.position.y = 0.17; yoke.add(knuckle);
+    model.add(yoke);
+    addPart(s === 1 ? 'yokeR' : 'yokeL', yoke, 0.32, new THREE.Vector3(s * 0.28, 1, 0));
+  }
+
+  const shellGeo = new THREE.LatheGeometry([[0, 0.178], [0.1, 0.178], [0.23, 0.168], [0.37, 0.146], [0.49, 0.11], [0.575, 0.06], [0.612, 0.012], [0.62, -0.014]].map(p => new THREE.Vector2(p[0], p[1])), 96);
+  const accentGeo = new THREE.TorusGeometry(0.588, 0.018, 20, 128);
+  const ringGeo = new THREE.TorusGeometry(0.52, 0.032, 20, 96);
+  const grilleGeo = new THREE.CircleGeometry(0.52, 72);
+  const padGeo = new THREE.TorusGeometry(0.47, 0.14, 28, 96);
+  const coilGeo = new THREE.CylinderGeometry(0.48, 0.48, 0.04, 72);
+  const domeGeo = new THREE.SphereGeometry(0.2, 48, 24);
+
+  for (const s of [1, -1]) {
+    const tag = s === 1 ? 'R' : 'L';
+    const cup = new THREE.Group();
+    cup.position.set(s * 0.95, -0.44, 0);
+    cup.rotation.z = -s * Math.PI / 2;
+    model.add(cup);
+
+    const shell = new THREE.Mesh(shellGeo, M.shell); cup.add(shell); addPart('shell' + tag, shell, 0.72);
+    const accent = new THREE.Mesh(accentGeo, M.accent); accent.rotation.x = Math.PI / 2; accent.position.y = 0.048; cup.add(accent); addPart('accent' + tag, accent, 0.515);
+
+    const drv = new THREE.Group(); drv.position.y = -0.045;
+    drv.add(new THREE.Mesh(coilGeo, M.driver));
+    const dome = new THREE.Mesh(domeGeo, M.driver); dome.scale.y = 0.4; dome.position.y = -0.028; drv.add(dome);
+    cup.add(drv); addPart('driver' + tag, drv, 0.24);
+
+    const grille = new THREE.Mesh(grilleGeo, M.grille); grille.rotation.x = Math.PI / 2; grille.position.y = -0.105; cup.add(grille); addPart('grille' + tag, grille, 0.205);
+    const ring = new THREE.Mesh(ringGeo, M.metal); ring.rotation.x = Math.PI / 2; ring.position.y = -0.06; cup.add(ring); addPart('ring' + tag, ring, 0.085);
+    const pad = new THREE.Mesh(padGeo, M.pad); pad.rotation.x = Math.PI / 2; pad.position.y = -0.175; cup.add(pad); addPart('pad' + tag, pad, 0.56);
+  }
+  /* ---------- Shader d'onde (plan additive derrière l'objet) ---------- */
+  const waveU = {
+    uTime: { value: 0 }, uAmp: { value: 0.5 }, uOpacity: { value: 0 },
+    uColor: { value: new THREE.Color(p0.accent) }, uColor2: { value: new THREE.Color(p0.rim2) }
+  };
+  const waveMat = new THREE.ShaderMaterial({
+    uniforms: waveU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: [
+      'uniform float uTime; uniform float uAmp; uniform float uOpacity; uniform vec3 uColor; uniform vec3 uColor2;',
+      'varying vec2 vUv;',
+      'void main(){',
+      '  float lines = 0.0;',
+      '  for (int i = 0; i < 7; i++) {',
+      '    float fi = float(i);',
+      '    float y0 = 0.5 + (fi - 3.0) * 0.072;',
+      '    float w = sin(vUv.x * (7.0 + fi * 2.6) + uTime * (1.1 + fi * 0.22) + fi * 1.3) * 0.045 * uAmp;',
+      '    w += sin(vUv.x * (15.0 + fi * 3.0) - uTime * (1.7 + fi * 0.15) + fi * 2.1) * 0.018 * uAmp;',
+      '    float d = abs(vUv.y - y0 - w);',
+      '    float line = smoothstep(0.006, 0.0008, d);',
+      '    float halo = smoothstep(0.03, 0.0, d) * 0.12;',
+      '    lines += (line + halo) * (1.0 - fi * 0.085);',
+      '  }',
+      '  vec2 c = (vUv - vec2(0.5)) * vec2(1.7, 1.0);',
+      '  float glow = smoothstep(0.62, 0.0, length(c)) * 0.10;',
+      '  vec3 col = mix(uColor, uColor2, smoothstep(0.1, 0.9, vUv.x));',
+      '  float inten = lines * 0.9 + glow;',
+      '  gl_FragColor = vec4(col * inten, (lines * 0.75 + glow) * uOpacity);',
+      '}'
+    ].join('\n')
+  });
+  const wave = new THREE.Mesh(new THREE.PlaneGeometry(12, 5.6), waveMat);
+  wave.position.set(0, 0, -1.8);
+  wave.renderOrder = -1;
+  scene.add(wave);
+  /* ---------- Couleurs pilotées par la palette ---------- */
+  const colorKeys = ['shell', 'metal', 'pad', 'accent', 'grille', 'rimA', 'rimB', 'waveA', 'waveB'];
+  const curColors = {}, tgtColors = {};
+  colorKeys.forEach(k => { curColors[k] = new THREE.Color(); tgtColors[k] = new THREE.Color(); });
+  let colorsSnap = true;
+  function applyColors() {
+    M.shell.color.copy(curColors.shell);
+    M.metal.color.copy(curColors.metal);
+    M.pad.color.copy(curColors.pad);
+    M.accent.color.copy(curColors.accent);
+    M.accent.emissive.copy(curColors.accent);
+    M.grille.color.copy(curColors.grille);
+    rimA.color.copy(curColors.rimA);
+    rimB.color.copy(curColors.rimB);
+    waveU.uColor.value.copy(curColors.waveA);
+    waveU.uColor2.value.copy(curColors.waveB);
+  }
+  function setPalette(p, immediate) {
+    tgtColors.shell.set(p.shell); tgtColors.metal.set(p.metal); tgtColors.pad.set(p.pad);
+    tgtColors.accent.set(p.accent); tgtColors.grille.set(p.metal);
+    tgtColors.rimA.set(p.accent); tgtColors.rimB.set(p.rim2);
+    tgtColors.waveA.set(p.accent); tgtColors.waveB.set(p.rim2);
+    if (immediate) { colorKeys.forEach(k => curColors[k].copy(tgtColors[k])); applyColors(); colorsSnap = true; }
+  }
+
+  /* ---------- Points chauds 3D ---------- */
+  const hotspotItems = CONFIG.hotspots.map(h => {
+    const el = document.createElement('div'); el.className = 'hotspot';
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'hs-btn';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', h.name + ' : ' + h.title);
+    btn.innerHTML = '<span class="hs-dot" aria-hidden="true"></span><span class="hs-label">' + h.name + '</span>';
+    const card = document.createElement('div'); card.className = 'hs-card'; card.id = 'hs-card-' + h.id; card.hidden = true;
+    card.innerHTML = '<span class="hs-k">' + h.kicker + '</span><h3>' + h.title + '</h3><p>' + h.body + '</p>';
+    btn.setAttribute('aria-controls', card.id);
+    el.append(btn, card); hotLayer.appendChild(el);
+    const item = { el, btn, card, part: parts[h.part], offset: new THREE.Vector3(h.offset[0], h.offset[1], h.offset[2]) };
+    btn.addEventListener('click', () => toggleHotspot(item));
+    return item;
+  });
+  function closeCards(except) {
+    hotspotItems.forEach(it => {
+      if (it !== except) { it.card.hidden = true; it.btn.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+  function toggleHotspot(item) {
+    const open = item.btn.getAttribute('aria-expanded') === 'true';
+    closeCards(item);
+    item.btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    item.card.hidden = open;
+  }
+  hotLayer.addEventListener('click', e => { if (e.target === hotLayer) closeCards(null); });
+  window.addEventListener('keydown', e => { if (e.key === 'Escape') closeCards(null); });
+  /* ---------- Timeline de défilement, caméra, ressort ---------- */
+  const T = { rotStart: 0.085, rotEnd: 0.30, expStart: 0.30, expEnd: 0.49, hotStart: 0.50, macroStart: 0.66, waveStart: 0.76, springStart: 0.88 };
+
+  let expScale = 1;
+  function resize() {
+    const w = window.innerWidth, h = window.innerHeight;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    const a = camera.aspect;
+    const need = a < 0.75 ? 1.6 : (a < 1.15 ? 1.95 : 2.15);
+    const tanH = need / 6.0;
+    const tanV = tanH / a;
+    camera.fov = clamp(THREE.MathUtils.radToDeg(2 * Math.atan(tanV)), 22, 80);
+    camera.updateProjectionMatrix();
+    expScale = a < 0.75 ? 0.5 : (a < 1.15 ? 0.8 : 1);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const pointer = { x: 0, y: 0 };
+  window.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse') {
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
+    }
+  }, { passive: true });
+
+  function getProgress() {
+    const rect = stage.getBoundingClientRect();
+    const total = stage.offsetHeight - window.innerHeight;
+    if (total <= 0) return 0;
+    return clamp(-rect.top / total, 0, 1);
+  }
+
+  const clock = new THREE.Clock();
+  const spring = { x: 0, v: 0 };
+  function stepSpring(target, dt) {
+    const k = 150, c = 12.5;
+    const total = Math.min(dt, 1 / 30);
+    const n = Math.max(1, Math.ceil(total / (1 / 120)));
+    const h = total / n;
+    for (let i = 0; i < n; i++) {
+      const a = -k * (spring.x - target) - c * spring.v;
+      spring.v += a * h; spring.x += spring.v * h;
+    }
+    if (spring.x < -0.06) { spring.x = -0.06; spring.v *= -0.25; }
+    if (spring.x > 1.16) { spring.x = 1.16; spring.v = 0; }
+  }
+
+  const widePos = new THREE.Vector3(0, 0.12, 6.0);
+  const wideTgt = new THREE.Vector3(0, -0.03, 0);
+  const endPos = new THREE.Vector3(0, 0.16, 6.25);
+  const curPos = widePos.clone(), curTgt = wideTgt.clone();
+  const dPos = new THREE.Vector3(), dTgt = new THREE.Vector3(), tmpV = new THREE.Vector3(), tmpV2 = new THREE.Vector3(), tmpQ = new THREE.Quaternion();
+  let rotSmooth = 0.25;
+  let first = true;
+  let hotLivePrev = false;
+  function frame() {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    const t = clock.elapsedTime;
+    const p = getProgress();
+
+    /* Vue éclatée + ressort de réassemblage */
+    const expIn = easeInOut(seg(p, T.expStart, T.expEnd));
+    const expOut = 1 - easeInOut(seg(p, T.springStart, T.springStart + 0.035));
+    const expTarget = expIn * expOut;
+    if (first) spring.x = expTarget; else stepSpring(expTarget, dt);
+    const ex = spring.x * expScale;
+    for (const obj of exploded) {
+      const e = obj.userData.exp;
+      obj.position.copy(e.base).addScaledVector(e.dir, e.dist * ex);
+    }
+
+    /* Rotation scrubbée, macro puis retour */
+    const eRot = easeInOut(seg(p, T.rotStart, T.rotEnd));
+    const rot1 = 0.25 + Math.PI * 2 * eRot;
+    const eMac = easeInOut(seg(p, T.macroStart, T.macroStart + 0.06));
+    let rot = mix(rot1, Math.PI * 1.5, eMac);
+    const eBack = easeInOut(seg(p, T.waveStart, T.waveStart + 0.06));
+    rot = mix(rot, 0.25 + Math.PI * 2, eBack);
+    const sway = reduceMotion ? 0 : Math.sin(t * 0.35) * 0.1 * (1 - eRot);
+    const rotTarget = rot + sway;
+    rotSmooth = first ? rotTarget : mix(rotSmooth, rotTarget, 1 - Math.exp(-dt * 10));
+    model.rotation.y = rotSmooth;
+    model.position.y = reduceMotion ? 0 : Math.sin(t * 0.6) * 0.025 * (1 - eMac);
+    model.updateMatrixWorld(true);
+
+    /* Caméra : plan large, plongée macro, retour */
+    parts.shellR.getWorldPosition(tmpV);
+    const macroTgt = tmpV2.copy(tmpV); macroTgt.y += 0.03;
+    const macroPos = macroTgt.clone().add(new THREE.Vector3(0.42, 0.26, 1.26));
+    dPos.copy(widePos).lerp(macroPos, eMac);
+    dTgt.copy(wideTgt).lerp(macroTgt, eMac);
+    dPos.lerp(endPos, eBack);
+    dTgt.lerp(wideTgt, eBack);
+    if (!reduceMotion) {
+      const par = (1 - eMac) * (1 - eBack * 0.6);
+      dPos.x += pointer.x * 0.28 * par;
+      dPos.y += -pointer.y * 0.14 * par;
+    }
+    const kC = first ? 1 : 1 - Math.exp(-dt * 6.5);
+    curPos.lerp(dPos, kC); curTgt.lerp(dTgt, kC);
+    camera.position.copy(curPos); camera.lookAt(curTgt); camera.updateMatrixWorld();
+
+    /* Onde */
+    const wIn = seg(p, T.waveStart, T.waveStart + 0.035);
+    const wOut = 1 - seg(p, T.springStart, T.springStart + 0.05);
+    const wTarget = wIn * wOut;
+    waveU.uOpacity.value += (wTarget - waveU.uOpacity.value) * (1 - Math.exp(-dt * 5));
+    waveU.uAmp.value += ((wTarget > 0.01 ? 1 : 0.5) - waveU.uAmp.value) * (1 - Math.exp(-dt * 3));
+    if (!reduceMotion) waveU.uTime.value += dt;
+    /* Couleurs interpolées vers la palette active */
+    if (colorsSnap) colorsSnap = false;
+    else {
+      const kc = 1 - Math.exp(-dt * 5.5);
+      colorKeys.forEach(k => curColors[k].lerp(tgtColors[k], kc));
+    }
+    applyColors();
+
+    /* Points chauds : projection écran chaque frame */
+    const hotLive = p >= T.hotStart - 0.02 && p < T.macroStart - 0.005 && spring.x > 0.45;
+    if (hotLive !== hotLivePrev) {
+      hotLayer.classList.toggle('is-live', hotLive);
+      if (!hotLive) closeCards(null);
+      hotLivePrev = hotLive;
+    }
+    if (hotLive) {
+      const W = window.innerWidth, H = window.innerHeight;
+      for (const h of hotspotItems) {
+        h.part.getWorldPosition(tmpV);
+        h.part.getWorldQuaternion(tmpQ);
+        tmpV.add(tmpV2.copy(h.offset).applyQuaternion(tmpQ)).project(camera);
+        const sx = (tmpV.x * 0.5 + 0.5) * W;
+        const sy = (-tmpV.y * 0.5 + 0.5) * H;
+        h.el.style.transform = 'translate3d(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px,0)';
+        h.el.style.visibility = tmpV.z > 1 ? 'hidden' : 'visible';
+        h.el.classList.toggle('flip', sx > W - 280);
+      }
+    }
+
+    /* Chapitres, accroche et rail */
+    heroCopy.classList.toggle('is-off', p >= T.rotStart - 0.01);
+    hintEl.classList.toggle('is-off', p > 0.035);
+    chapters.forEach(el => {
+      const r = el.dataset.range.split(' ').map(Number);
+      const on = p >= r[0] && p < r[1];
+      el.classList.toggle('is-on', on);
+      el.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+    railBtns.forEach(b => {
+      const r = b.dataset.range.split(' ').map(Number);
+      b.classList.toggle('is-on', p >= r[0] && p < r[1]);
+    });
+
+    renderer.render(scene, camera);
+    first = false;
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+  applyColors();
+  return { setPalette };
+}
+/* ---------- Démarrage et contrôles ---------- */
+three = init3D();
+if (!three) stage.classList.add('no-webgl');
+applyPalette(0, true);
+
+function scrollToProgress(at) {
+  const total = stage.offsetHeight - window.innerHeight;
+  window.scrollTo({ top: stage.offsetTop + at * total, behavior: reduceMotion ? 'auto' : 'smooth' });
+}
+document.querySelectorAll('[data-action="replay"]').forEach(b => b.addEventListener('click', () => scrollToProgress(0.40)));
+document.querySelectorAll('[data-action="top"]').forEach(b => b.addEventListener('click', () => window.scrollTo({ top: stage.offsetTop, behavior: reduceMotion ? 'auto' : 'smooth' })));
+document.querySelectorAll('[data-action="palette-next"]').forEach(b => b.addEventListener('click', () => applyPalette(paletteIndex + 1)));
+railBtns.forEach(b => b.addEventListener('click', () => scrollToProgress(Number(b.dataset.at))));
+</script>
+</body>
+</html>
